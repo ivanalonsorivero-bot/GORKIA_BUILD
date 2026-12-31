@@ -1,0 +1,36 @@
+# Datos privados, claves API y base de conocimiento portable (NUNCA subir a GitHub)
+config.json
+config.json.tmp
+criterio_y_datos*.db
+criterio_y_datos*.db-journal
+gorkia_en_uso.json
+gorkia_en_uso.*.tmp
+gorkia.log
+audio_cache/
+exports/
+inbox_contexto/
+
+# Copia temporal del motor para compilar Android y binarios compilados
+android_bolsillo/src/src/
+android_bolsillo/build/
+PARA LANZAR GORKIA/*.exe
+PARA LANZAR GORKIA/*.apk
+PARA LANZAR GORKIA/*.app/
+PARA LANZAR GORKIA/*.zip
+*.zip
+*.tar.gz
+*.dmg
+
+# Entornos y artefactos de compilación
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.spec
+GorkIA.exe
+GorkIA_Movil.apk
+GorkIA.app/
+.DS_Store

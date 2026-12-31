@@ -1,0 +1,125 @@
+name: Build GorkIA Portable (Android APK, Windows EXE & macOS APP)
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Android (.apk — GorkIA Bolsillo)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare pure-Python engine bundle for Android
+        run: python scripts/prepare_android_bundle.py
+
+      - name: Build Android APK with Flet
+        id: flet_apk
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: apk
+          working-directory: android_bolsillo
+          build-version: "1.0.0"
+          build-number: ${{ github.run_number }}
+          archive-output: false
+
+      - name: Collect GorkIA_Movil.apk
+        run: |
+          mkdir -p release_android
+          APK_FILE=$(find "${{ steps.flet_apk.outputs.output-path }}" -name "*.apk" | head -n 1)
+          echo "Found APK: $APK_FILE"
+          test -n "$APK_FILE"
+          cp "$APK_FILE" release_android/GorkIA_Movil.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GorkIA-Android-APK
+          path: release_android/GorkIA_Movil.apk
+          retention-days: 30
+
+  build-windows:
+    name: Windows x64 (GorkIA.exe portable)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies and test tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller pytest
+          python scripts/prepare_android_bundle.py
+
+      - name: Run automated tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: pytest -v
+
+      - name: Build portable Windows executable
+        shell: cmd
+        run: build_windows.bat
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GorkIA-Windows-EXE
+          path: dist/GorkIA.exe
+          retention-days: 30
+
+  build-macos:
+    name: macOS (GorkIA.app portable)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies and test tools
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt pyinstaller pytest
+          python3 scripts/prepare_android_bundle.py
+
+      - name: Run automated tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python3 -m pytest -v
+
+      - name: Build portable macOS .app bundle
+        run: |
+          chmod +x build_mac.sh
+          PYTHON_BIN=python3 ./build_mac.sh
+
+      - name: Package macOS artifact (preserving .app symlinks)
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent dist/GorkIA.app GorkIA-macOS.zip
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GorkIA-macOS
+          path: GorkIA-macOS.zip
+          retention-days: 30

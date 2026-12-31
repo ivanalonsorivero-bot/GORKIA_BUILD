@@ -1,0 +1,23 @@
+========================================================================
+  CARPETA RAPIDA: "PARA LANZAR GORKIA" (Mac, Windows y Android)
+========================================================================
+
+1. SI USAS MAC:
+   - Haz doble clic en:  1_Abrir_GorkIA_en_Mac.command
+
+2. SI USAS WINDOWS:
+   - Si ya ves aqui el archivo "GorkIA.exe", haz doble clic en "GorkIA.exe".
+   - Si aun no esta "GorkIA.exe", haz doble clic en:  2_Abrir_GorkIA_en_Windows.bat
+     (La primera vez instala lo necesario automaticamente y abre GorkIA).
+
+3. SI USAS MOVIL ANDROID (Modo Bolsillo — Solo Consulta + Yahoo Finance):
+   - Instala en tu telefono el archivo "GorkIA_Movil.apk" (cuando lo descargues aqui).
+   - Al abrir la app en el movil, ve a la pestaña inferior "Datos / IA":
+     a) Pulsa "Cargar criterio_y_datos.db desde Drive" y elige el archivo de la carpeta GORKIA.
+     b) Pulsa "Importar config.json desde Drive" para traer tu API Key sin teclearla.
+   - ¡Listo! Ya puedes consultar cualquier accion en tiempo real desde cualquier sitio.
+
+IMPORTANTE PARA COMPARTIR EN GOOGLE DRIVE:
+- No trabajéis en Mac y Windows al mismo tiempo (GorkIA os avisará automáticamente si
+  la otra persona lo tiene abierto). El móvil Android es solo de lectura y se puede usar siempre.
+
